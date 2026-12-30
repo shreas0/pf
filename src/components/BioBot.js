@@ -380,7 +380,6 @@ function BioBot() {
 
   const [prompt, setPrompt] = useState('');
   const [loading, setLoading] = useState(false);
-  const [btnHover, setBtnHover] = useState(false);
   const [, setThemeTick] = useState(0);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -489,93 +488,31 @@ function BioBot() {
   };
 
   return (
-    <div style={{ position: 'fixed', bottom: '1.25rem', right: '1.25rem', zIndex: 9999 }}>
-      {/* The Persona Chatbox */}
+    <div className="persona-root">
       <div
         id="chatbot-block"
-        style={{
-          position: 'absolute',
-          bottom: '3.5rem',
-          right: 0,
-          width: 'clamp(18rem, 88vw, 24rem)',
-          height: 'clamp(24rem, 64vh, 32rem)',
-          backgroundColor: 'var(--bg-surface)',
-          border: '1px solid var(--rule-strong)',
-          borderRadius: '0.75rem',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: '0 0.75rem 2.5rem rgba(0, 0, 0, 0.28)',
-          transformOrigin: 'bottom right',
-          transform: isOpen ? 'translateY(0) scale(1)' : 'translateY(1.2rem) scale(0.94)',
-          opacity: isOpen ? 1 : 0,
-          pointerEvents: isOpen ? 'all' : 'none',
-          transition: 'transform 0.25s ease, opacity 0.25s ease, background-color 0.3s ease, border-color 0.3s ease',
-          overflow: 'hidden'
-        }}
+        className={`persona-panel ${isOpen ? 'is-open' : 'is-closed'}`}
+        role="dialog"
+        aria-label="Persona AI Assistant"
+        aria-hidden={!isOpen}
       >
-        {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '0.75rem 1rem',
-            borderBottom: '1px solid var(--rule)',
-            backgroundColor: 'var(--bg-elevated)',
-            transition: 'background-color 0.3s ease, border-color 0.3s ease'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span
-              style={{
-                width: '1.75rem',
-                height: '1.75rem',
-                borderRadius: '50%',
-                backgroundColor: 'var(--bg-card)',
-                border: '1px solid var(--rule-strong)',
-                color: 'var(--accent, #c8a55c)',
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontStyle: 'italic',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '0.9rem',
-                fontWeight: '700'
-              }}
-            >
+        <div className="persona-header">
+          <div className="persona-brand">
+            <span className="persona-avatar" aria-hidden="true">
               P
             </span>
             <div>
-              <div
-                style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontStyle: 'italic',
-                  color: 'var(--accent, #c8a55c)',
-                  fontSize: '1.05rem',
-                  fontWeight: '700',
-                  lineHeight: 1.1
-                }}
-              >
-                Persona
-              </div>
-              <div style={{ color: 'var(--muted)', fontSize: '0.7rem' }}>AI Assistant</div>
+              <div className="persona-title">Persona</div>
+              <div className="persona-subtitle">Portfolio Assistant</div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="persona-header-actions">
             <button
               type="button"
               onClick={handleClear}
               title="Clear Inbox"
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--muted)',
-                fontSize: '0.72rem',
-                cursor: 'pointer',
-                padding: '0.25rem 0.5rem',
-                borderRadius: '0.25rem'
-              }}
+              className="persona-action-btn"
             >
               Clear
             </button>
@@ -583,97 +520,39 @@ function BioBot() {
               type="button"
               onClick={() => setIsOpen(false)}
               title="Close chat"
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--muted)',
-                fontSize: '0.9rem',
-                cursor: 'pointer',
-                padding: '0.25rem 0.4rem',
-                lineHeight: 1
-              }}
+              aria-label="Close chat"
+              className="persona-action-btn"
             >
-              ✕
+              Close
             </button>
           </div>
         </div>
 
-        {/* Suggestion Chips */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '0.35rem',
-            padding: '0.5rem 0.75rem',
-            backgroundColor: 'var(--bg-deep)',
-            borderBottom: '1px solid var(--rule)',
-            overflowX: 'auto',
-            whiteSpace: 'nowrap',
-            transition: 'background-color 0.3s ease'
-          }}
-        >
+        <div className="persona-suggestions">
           {SUGGESTIONS.map((item) => (
             <button
               key={item}
               type="button"
               onClick={() => handleSend(item)}
               disabled={loading}
-              style={{
-                background: 'var(--bg-elevated)',
-                border: '1px solid var(--rule-strong)',
-                color: 'var(--ink)',
-                fontSize: '0.72rem',
-                padding: '0.25rem 0.55rem',
-                borderRadius: '999rem',
-                cursor: 'pointer',
-                flexShrink: 0,
-                transition: 'all 0.2s ease'
-              }}
+              className="persona-chip"
             >
               {item}
             </button>
           ))}
         </div>
 
-        {/* Messages Inbox Stream */}
-        <div
-          id="result-area"
-          style={{
-            flex: 1,
-            overflowY: 'auto',
-            padding: '0.75rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.65rem',
-            backgroundColor: 'var(--bg-surface)',
-            transition: 'background-color 0.3s ease'
-          }}
-        >
+        <div id="result-area" className="persona-messages">
           {messages.map((m) => {
             const isUser = m.sender === 'user';
             return (
               <div
                 key={m.id}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: isUser ? 'flex-end' : 'flex-start'
-                }}
+                className={`persona-msg-row ${isUser ? 'is-user' : 'is-bot'}`}
               >
                 <div
                   id={isUser ? 'user-prompt' : 'bot-ans'}
-                  style={{
-                    maxWidth: '85%',
-                    padding: '0.5rem 0.75rem',
-                    borderRadius: isUser ? '0.65rem 0.65rem 0.15rem 0.65rem' : '0.65rem 0.65rem 0.65rem 0.15rem',
-                    backgroundColor: isUser ? 'var(--bg-elevated)' : 'var(--bg-card)',
-                    border: isUser ? '1px solid var(--rule-strong)' : '1px solid var(--rule)',
-                    color: 'var(--ink)',
-                    fontSize: '0.85rem',
-                    lineHeight: 1.5,
-                    whiteSpace: 'pre-wrap',
-                    wordBreak: 'break-word',
-                    transition: 'background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease'
-                  }}
+                  className={`persona-bubble ${isUser ? 'is-user' : 'is-bot'}`}
                 >
                   {isUser || !m.isTyping ? (
                     renderMessageContent(m.text)
@@ -689,39 +568,26 @@ function BioBot() {
                     />
                   )}
                 </div>
-                <span style={{ fontSize: '0.65rem', color: 'var(--muted)', marginTop: '0.15rem', padding: '0 0.2rem' }}>
-                  {m.time}
-                </span>
+                <span className="persona-msg-time">{m.time}</span>
               </div>
             );
           })}
 
           {loading && (
-            <div style={{ alignSelf: 'flex-start', color: 'var(--muted)', fontSize: '0.78rem', fontStyle: 'italic', padding: '0.25rem 0.5rem' }}>
-              Persona is typing...
-            </div>
+            <div className="persona-typing">Persona is typing...</div>
           )}
 
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Input Area */}
-        <div
-          id="input-area"
-          style={{
-            padding: '0.65rem',
-            borderTop: '1px solid var(--rule)',
-            backgroundColor: 'var(--bg-elevated)',
-            transition: 'background-color 0.3s ease, border-color 0.3s ease'
-          }}
-        >
+        <div id="input-area" className="persona-input-area">
           <form
             id="prompt-box"
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            style={{ display: 'flex', gap: '0.45rem' }}
+            className="persona-form"
           >
             <input
               ref={inputRef}
@@ -731,116 +597,48 @@ function BioBot() {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               disabled={loading}
-              style={{
-                flex: 1,
-                background: 'var(--bg-deep)',
-                border: '1px solid var(--rule-strong)',
-                borderRadius: '0.4rem',
-                color: 'var(--ink)',
-                padding: '0.45rem 0.65rem',
-                fontSize: '0.85rem',
-                outline: 'none',
-                transition: 'all 0.3s ease'
-              }}
+              className="persona-input"
             />
             <button
               id="enter-prompt"
               type="submit"
-              onMouseEnter={() => setBtnHover(true)}
-              onMouseLeave={() => setBtnHover(false)}
               disabled={loading || !prompt.trim()}
-              style={{
-                position: 'relative',
-                overflow: 'hidden',
-                backgroundColor: '#ffffff',
-                color: '#0d1117',
-                border: '1px solid rgba(0, 0, 0, 0.15)',
-                borderRadius: '0.4rem',
-                padding: '0.45rem 0.95rem',
-                fontSize: '0.82rem',
-                fontWeight: '600',
-                cursor: loading || !prompt.trim() ? 'not-allowed' : 'pointer',
-                opacity: loading || !prompt.trim() ? 0.5 : 1,
-                outline: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'border-color 0.35s ease'
-              }}
+              className="persona-send"
             >
-              {/* Sliding yellow overlay from left to right */}
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  backgroundColor: 'var(--accent, #c8a55c)',
-                  transform: btnHover ? 'scaleX(1)' : 'scaleX(0)',
-                  transformOrigin: 'left',
-                  transition: 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)',
-                  zIndex: 0,
-                  borderRadius: 'inherit'
-                }}
-              />
-              {/* Text label sitting above the sliding layer */}
-              <span
-                style={{
-                  position: 'relative',
-                  zIndex: 1,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  color: '#0d1117'
-                }}
-              >
-                Send
-              </span>
+              Send
             </button>
           </form>
         </div>
       </div>
 
-      {/* Floating Corner Toggle Button */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? 'Close Persona chat' : 'Open Persona chat'}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.45rem',
-          backgroundColor: 'var(--bg-surface)',
-          border: '1px solid var(--rule-strong)',
-          borderRadius: '999rem',
-          padding: '0.45rem 0.9rem',
-          color: 'var(--ink)',
-          fontSize: '0.85rem',
-          fontWeight: '600',
-          cursor: 'pointer',
-          boxShadow: '0 0.35rem 1.25rem rgba(0, 0, 0, 0.25)',
-          transition: 'all 0.25s ease',
-          outline: 'none'
-        }}
+        aria-expanded={isOpen}
+        className="persona-trigger"
       >
-        <span
-          style={{
-            fontFamily: "'Playfair Display', Georgia, serif",
-            fontStyle: 'italic',
-            color: 'var(--accent, #c8a55c)',
-            fontWeight: '700',
-            fontSize: '0.95rem'
-          }}
-        >
+        <span className="persona-trigger-mark" aria-hidden="true">
           P
         </span>
+        <span>Persona</span>
         <span
-          style={{
-            fontSize: '0.75rem',
-            display: 'inline-block',
-            transition: 'transform 0.25s ease',
-            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-            color: 'var(--ink)'
-          }}
+          className={`persona-trigger-chevron${isOpen ? ' is-open' : ''}`}
+          aria-hidden="true"
         >
-          ▲
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m18 15-6-6-6 6" />
+          </svg>
         </span>
       </button>
     </div>

@@ -1370,3 +1370,338 @@ a:hover::after {
   }
 }
 
+/* Persona AI Widget — Native Portfolio Theme */
+.persona-root {
+  position: fixed;
+  bottom: 1.35rem;
+  right: 1.35rem;
+  z-index: 9999;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.persona-panel {
+  position: absolute;
+  bottom: 3.35rem;
+  right: 0;
+  width: clamp(19rem, 88vw, 24.5rem);
+  height: clamp(24rem, 64vh, 32rem);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--glass-border) inset;
+  transform-origin: bottom right;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease), opacity 0.24s var(--ease), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.persona-panel.is-closed {
+  transform: translateY(0.9rem) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.persona-panel.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.persona-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-surface);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.persona-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.persona-avatar {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.persona-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.persona-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.persona-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.persona-action-btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.32rem 0.55rem;
+  transition: all 0.22s var(--ease);
+}
+
+.persona-action-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.persona-suggestions {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--accent-dim);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.persona-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-dim);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.22s var(--ease);
+}
+
+.persona-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.persona-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.persona-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--bg-deep);
+  transition: background-color 0.3s ease;
+}
+
+.persona-msg-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.persona-msg-row.is-user {
+  align-items: flex-end;
+}
+
+.persona-msg-row.is-bot {
+  align-items: flex-start;
+}
+
+.persona-bubble {
+  max-width: 86%;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.persona-bubble.is-bot {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--accent);
+  color: var(--ink);
+  border-radius: 2px 8px 8px 8px;
+}
+
+.persona-bubble.is-user {
+  background: var(--accent);
+  color: var(--bg-deep);
+  font-weight: 500;
+  border-radius: 8px 8px 2px 8px;
+}
+
+.persona-bubble.is-user a {
+  color: var(--bg-deep) !important;
+}
+
+.persona-msg-time {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 0.22rem;
+  padding: 0 0.2rem;
+  letter-spacing: 0.04em;
+}
+
+.persona-typing {
+  align-self: flex-start;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-style: italic;
+  padding: 0.25rem 0.4rem;
+}
+
+.persona-input-area {
+  padding: 0.7rem 0.85rem;
+  border-top: 1px solid var(--rule);
+  background: var(--bg-surface);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.persona-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.persona-input {
+  flex: 1;
+  background: var(--bg-deep);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), background-color 0.3s ease;
+}
+
+.persona-input::placeholder {
+  color: var(--muted);
+}
+
+.persona-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.persona-send {
+  background: var(--accent);
+  color: var(--bg-deep);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.52rem 0.95rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), opacity 0.2s ease;
+}
+
+.persona-send:hover:not(:disabled) {
+  background: var(--accent-warm);
+  border-color: var(--accent-warm);
+}
+
+.persona-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.persona-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 0.48rem 0.85rem;
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.26);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.3s ease;
+}
+
+.persona-trigger:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.persona-trigger-mark {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.persona-trigger-chevron {
+  display: inline-flex;
+  color: var(--muted);
+  transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.persona-trigger:hover .persona-trigger-chevron {
+  color: var(--accent);
+}
+
+.persona-trigger-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+
