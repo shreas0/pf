@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/pf/static/css/main.6b34bba3.css",
-    "main.js": "/pf/static/js/main.persona.js",
+    "main.css": "/pf/static/css/main.efdd1b67.css",
+    "main.js": "/pf/static/js/main.579913fc.js",
     "static/js/453.ffe579ea.chunk.js": "/pf/static/js/453.ffe579ea.chunk.js",
     "static/media/cerc-5.png": "/pf/static/media/cerc-5.58efc064669b102d914f.png",
     "static/media/myself3.png": "/pf/static/media/myself3.8f293e0c1b94596c0a52.png",
@@ -9,12 +9,12 @@
     "static/media/Shreshtha_Sharma_Resume.pdf": "/pf/static/media/Shreshtha_Sharma_Resume.9eb96f4814709d85a21c.pdf",
     "static/media/myself2.jpg": "/pf/static/media/myself2.f37f25251e01a9e93bd6.jpg",
     "index.html": "/pf/index.html",
-    "main.6b34bba3.css.map": "/pf/static/css/main.6b34bba3.css.map",
-    "453.ffe579ea.chunk.js.map": "/pf/static/js/453.ffe579ea.chunk.js.map",
-    "main.persona.js.map": "/pf/static/js/main.persona.js.map"
+    "main.efdd1b67.css.map": "/pf/static/css/main.efdd1b67.css.map",
+    "main.579913fc.js.map": "/pf/static/js/main.579913fc.js.map",
+    "453.ffe579ea.chunk.js.map": "/pf/static/js/453.ffe579ea.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.6b34bba3.css",
-    "static/js/main.persona.js"
+    "static/css/main.efdd1b67.css",
+    "static/js/main.579913fc.js"
   ]
 }
